@@ -89,3 +89,9 @@ TW_CUSTOM_THEME := $(if $(wildcard $(DEVICE_PATH)/theme),$(DEVICE_PATH)/theme)
 
 #MISC
 TW_EXCLUDE_SUPERSU := true
+
+# Performance optimizations
+TW_USE_QCOM_RECOVERY_ENCRYPTION := false
+BOARD_SUPPRESS_SECURE_ERASE := true
+TW_NO_USB_STORAGE := false
+BOARD_HAS_NO_REAL_SDCARD := false

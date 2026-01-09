@@ -72,7 +72,7 @@ index fc5fcf3..51f8773 100644
 +
 +static void wait()
 +{
-+    usleep(50000000);
++    usleep(500000);  // 减少等待时间从50秒到500毫秒
 +}
 +
 +static void epd_fb_free() {
@@ -170,8 +170,8 @@ index fc5fcf3..51f8773 100644
 +        wait();
 +        disp_retry++;
 +        printf("[EPD] disp open (attempt %zu): %m \n", disp_retry);
-+        // Give up after a second.
-+        if (disp_retry >= 20) {
++        // Give up after a reasonable time (was 20 attempts taking 10s, now reduced to 3 attempts taking ~1.5s).
++        if (disp_retry >= 3) {
 +            printf("[EPD] Giving up on disp open \n");
 +            epd_fb_free();
 +            return;
